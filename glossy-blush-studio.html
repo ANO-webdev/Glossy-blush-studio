@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossy Blush Studio — Women's Beauty Studio, Brunei</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary-pink: #FFE4F0;
+      --accent-pink:  #E91E8C;
+      --gold:         #C9A84C;
+      --gold-light:   #E8D08A;
+      --cream:        #FFFDF5;
+      --white:        #FFFFFF;
+      --dark:         #1A1A1A;
+      --text-main:    #4A4A4A;
+      --text-muted:   #888888;
+
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body:    'Jost', sans-serif;
+
+      --radius: 4px;
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-pink); border-radius: 3px; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .accent { color: var(--accent-pink); }
+    .gold   { color: var(--gold); }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+      display: block;
+      margin-bottom: 15px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 18px 40px;
+      border: 1px solid var(--accent-pink);
+      color: var(--accent-pink);
+      background: transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--accent-pink);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform var(--transition);
+      z-index: 0;
+    }
+
+    .btn:hover::before { transform: scaleX(1); transform-origin: left; }
+    .btn:hover { color: var(--white); }
+    .btn span { position: relative; z-index: 1; }
+
+    .btn-solid {
+      background: var(--accent-pink);
+      color: var(--white);
+    }
+    .btn-solid::before { background: #C0166F; }
+
+    .divider {
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+      margin: 25px 0;
+    }
+    .divider-center { margin: 25px auto; }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.8s var(--transition) forwards;
+    }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAVBAR ── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 25px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all var(--transition);
+    }
+
+    #navbar.scrolled {
+      background: rgba(255, 253, 245, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--dark);
+    }
+    .nav-logo span { color: var(--accent-pink); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-main);
+      transition: color var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent-pink);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent-pink); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 25px; height: 2px;
+      background: var(--accent-pink);
+      transition: 0.3s;
+    }
+
+    .mobile-nav {
+      position: fixed;
+      top: 0; right: -100%;
+      width: 100%; height: 100vh;
+      background: var(--cream);
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      transition: 0.5s cubic-bezier(0.77, 0.2, 0.05, 1);
+    }
+    .mobile-nav.open { right: 0; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 32px;
+      color: var(--dark);
+    }
+
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .mobile-nav-close {
+      position: absolute; top: 25px; right: 25px;
+      background: none; border: none; cursor: pointer;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .mobile-nav-close span {
+      display: block; width: 25px; height: 2px;
+      background: var(--accent-pink); transition: 0.3s;
+    }
+    .mobile-nav-close span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .mobile-nav-close span:nth-child(2) { transform: translateY(0) rotate(-45deg); }
+
+    /* ── HERO ── */
+    #hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(105deg, rgba(255,253,245,0.97) 45%, rgba(255,253,245,0.25) 100%),
+                  url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=2000');
+      background-size: cover;
+      background-position: center right;
+    }
+
+    .hero-content { max-width: 680px; z-index: 2; }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(50px, 8vw, 90px);
+      font-weight: 300;
+      line-height: 1;
+      color: var(--dark);
+      margin-bottom: 30px;
+    }
+    .hero-title em { font-style: italic; color: var(--accent-pink); }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--text-main);
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 120px 0; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 400;
+      color: var(--dark);
+    }
+
+    /* ── SERVICE CARDS ── */
+    .service-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .service-card {
+      position: relative;
+      height: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .service-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+    .service-card:hover img { transform: scale(1.07); }
+
+    .service-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26,26,26,0.88) 0%, rgba(26,26,26,0.1) 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 35px 30px;
+    }
+
+    .service-card-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .service-card-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 400;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .service-card-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.6;
+    }
+
+    /* ── PROMO BANNER ── */
+    .promo-banner {
+      background: var(--dark);
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    .promo-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .promo-badge {
+      background: var(--accent-pink);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+    }
+
+    .promo-text {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--white);
+    }
+
+    .promo-text span {
+      text-decoration: line-through;
+      color: #999;
+      font-size: 22px;
+    }
+
+    .promo-text strong { color: var(--accent-pink); font-style: italic; }
+
+    .promo-note {
+      font-size: 12px;
+      color: #aaa;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--accent-pink);
+      padding: 60px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: #fdfaf7; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .gallery-item.tall img { height: 400px; }
+    .gallery-item:hover img { transform: scale(1.05); }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(233,30,140,0.25), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover::after { opacity: 1; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--primary-pink); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 40px 35px;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      position: relative;
+    }
+
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 16px;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-text {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .testimonial-author {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-pink);
+    }
+
+    .testimonial-quote {
+      position: absolute;
+      top: 25px; right: 30px;
+      font-family: var(--font-display);
+      font-size: 80px;
+      color: var(--primary-pink);
+      line-height: 1;
+    }
+
+    /* ── PRICING ── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 60px;
+    }
+
+    .pricing-category { margin-bottom: 40px; }
+
+    .category-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--accent-pink);
+      margin-bottom: 25px;
+      border-bottom: 1px solid var(--primary-pink);
+      padding-bottom: 10px;
+    }
+
+    .price-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 15px;
+      gap: 15px;
+    }
+
+    .price-name { font-weight: 400; font-size: 15px; }
+
+    .price-dots {
+      flex-grow: 1;
+      border-bottom: 1px dotted var(--accent-pink);
+      opacity: 0.3;
+    }
+
+    .price-value {
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: var(--dark);
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .price-value.promo { color: var(--accent-pink); }
+
+    /* ── PACKAGES ── */
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .package-card {
+      background: var(--white);
+      border: 1px solid var(--primary-pink);
+      border-radius: 8px;
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .package-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent-pink);
+    }
+
+    .package-name {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .package-price {
+      font-family: var(--font-display);
+      font-size: 40px;
+      color: var(--accent-pink);
+      font-weight: 300;
+      margin-bottom: 15px;
+    }
+
+    .package-includes {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    .package-note {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 12px;
+    }
+
+    /* ── BOOKING ── */
+    #booking { background: var(--primary-pink); }
+
+    .booking-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .booking-info h2 {
+      font-family: var(--font-display);
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .booking-form {
+      background: var(--white);
+      padding: 50px;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    }
+
+    .form-group { margin-bottom: 20px; }
+
+    .form-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    .form-input, .form-select {
+      width: 100%;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: var(--radius);
+      font-family: var(--font-body);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-input:focus, .form-select:focus { border-color: var(--accent-pink); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: var(--white);
+      padding: 80px 0 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 30px;
+      margin-bottom: 20px;
+    }
+    .footer-logo span { color: var(--accent-pink); }
+
+    .footer-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-pink);
+      margin-bottom: 25px;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: #ccc; font-size: 14px; transition: 0.3s; }
+    .footer-links a:hover { color: var(--accent-pink); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 30px;
+      text-align: center;
+      font-size: 12px;
+      color: #777;
+    }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      background-color: #25d366;
+      color: #fff;
+      border-radius: 50px;
+      box-shadow: 2px 2px 12px rgba(0,0,0,0.25);
+      z-index: 100;
+      width: 60px; height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+    .whatsapp-float svg { width: 35px; height: 35px; fill: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 992px) {
+      .pricing-grid, .booking-wrapper, .footer-grid,
+      .service-cards, .testimonials-grid, .stats-grid,
+      .packages-grid { grid-template-columns: 1fr; gap: 40px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      #navbar { padding: 20px; }
+      section { padding: 80px 0; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title { font-size: 50px; }
+      .service-card { height: 320px; }
+      .promo-inner { flex-direction: column; gap: 15px; }
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .booking-form { padding: 30px 20px; }
+      .hero-title { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Glossy <span>Blush</span></a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#booking">Book Now</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" id="mobileClose" onclick="toggleMenu()">
+      <span></span><span></span>
+    </button>
+    <a href="#home"     onclick="toggleMenu()">Home</a>
+    <a href="#services" onclick="toggleMenu()">Services</a>
+    <a href="#gallery"  onclick="toggleMenu()">Gallery</a>
+    <a href="#pricing"  onclick="toggleMenu()">Pricing</a>
+    <a href="#booking"  onclick="toggleMenu()">Book Now</a>
+    <a href="#contact"  onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <!-- Hero -->
+  <section id="home" style="padding: 0;">
+    <div id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <span class="section-label fade-in">Women's Beauty Studio · Brunei</span>
+          <h1 class="hero-title fade-in delay-1">Glow Up at <em>Glossy Blush</em></h1>
+          <p class="hero-desc fade-in delay-2">
+            Premium facial treatments, nail care, and beauty packages crafted exclusively for women. Located in The Curve, Batu Bersurat — your personal sanctuary for beauty and confidence.
+          </p>
+          <div class="fade-in delay-3">
+            <a href="#booking" class="btn btn-solid"><span>Book Your Slot</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <div class="promo-banner">
+    <div class="container">
+      <div class="promo-inner">
+        <span class="promo-badge">Limited Slots</span>
+        <p class="promo-text">
+          Face Collagen Facial &nbsp;<span>$60</span>&nbsp; → &nbsp;<strong>$45 Only</strong>
+        </p>
+        <span class="promo-note">Book on WhatsApp · 740 6316</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Our Specialties</span>
+        <h2 class="section-title">Premium <em>Beauty Services</em></h2>
+        <div class="divider divider-center"></div>
+      </div>
+
+      <div class="service-cards">
+        <div class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=800" alt="Facial Treatments">
+          <div class="service-card-overlay">
+            <span class="service-card-label">Signature</span>
+            <h3 class="service-card-title">Facials</h3>
+            <p class="service-card-desc">From basics to advanced RF, LED, Hydrafacial and collagen treatments for radiant skin.</p>
+          </div>
+        </div>
+        <div class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=800" alt="Nail Services">
+          <div class="service-card-overlay">
+            <span class="service-card-label">Polish & Care</span>
+            <h3 class="service-card-title">Nail Art</h3>
+            <p class="service-card-desc">Manicures, pedicures, and creative nail art designs to match your personal style.</p>
+          </div>
+        </div>
+        <div class="service-card reveal">
+          <img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&q=80&w=800" alt="Beauty Packages">
+          <div class="service-card-overlay">
+            <span class="service-card-label">Best Value</span>
+            <h3 class="service-card-title">Packages</h3>
+            <p class="service-card-desc">Curated combo packages with manicure, pedicure, massage and more — starting at $30.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="reveal">
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="reveal">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Facial Treatments</div>
+        </div>
+        <div class="reveal">
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Women-Only Studio</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Our Work</span>
+        <h2 class="section-title">Beauty <em>Gallery</em></h2>
+        <div class="divider divider-center"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item tall reveal">
+          <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=600" alt="Facial Treatment">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1519415943484-9fa1873496d4?auto=format&fit=crop&q=80&w=600" alt="Relaxing Spa">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=600" alt="Nail Art">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&q=80&w=600" alt="Beauty Studio">
+        </div>
+        <div class="gallery-item tall reveal">
+          <img src="https://images.unsplash.com/photo-1560869713-da86bd4e6a45?auto=format&fit=crop&q=80&w=600" alt="Skincare">
+        </div>
+        <div class="gallery-item reveal">
+          <img src="https://images.unsplash.com/photo-1583241475880-083f84372725?auto=format&fit=crop&q=80&w=600" alt="Pedicure">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Client Love</span>
+        <h2 class="section-title">What Our <em>Clients Say</em></h2>
+        <div class="divider divider-center"></div>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">The Hydrafacial completely transformed my skin. Ponni is so professional and attentive — I left glowing! This is my go-to place now.</p>
+          <span class="testimonial-author">— Siti R.</span>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Came in for a nail art session and ended up booking a facial too. The studio is so clean and calming, and the results were amazing. Highly recommend!</p>
+          <span class="testimonial-author">— Nurul A.</span>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote">"</div>
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">The Monday package is such great value — manicure, pedicure and massage all in one go. I always leave feeling like a new person. Worth every dollar!</p>
+          <span class="testimonial-author">— Farah H.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" style="background: #fdfaf7;">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-label">Treatments & Rates</span>
+        <h2 class="section-title">Service <em>Menu</em></h2>
+        <div class="divider divider-center"></div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Facials -->
+        <div class="pricing-category reveal">
+          <h3 class="category-title">Facial Treatments</h3>
+          <div class="price-item"><span class="price-name">Basic Facial</span><div class="price-dots"></div><span class="price-value">$25</span></div>
+          <div class="price-item"><span class="price-name">Black &amp; White Facial</span><div class="price-dots"></div><span class="price-value">$30</span></div>
+          <div class="price-item"><span class="price-name">D-Tan Facial</span><div class="price-dots"></div><span class="price-value">$30</span></div>
+          <div class="price-item"><span class="price-name">Vitamin C Facial</span><div class="price-dots"></div><span class="price-value">$35</span></div>
+          <div class="price-item"><span class="price-name">Korean Facial</span><div class="price-dots"></div><span class="price-value">$35</span></div>
+          <div class="price-item"><span class="price-name">Skin Whitening Facial</span><div class="price-dots"></div><span class="price-value">$45</span></div>
+          <div class="price-item"><span class="price-name">Microneedling Facial</span><div class="price-dots"></div><span class="price-value">$55</span></div>
+          <div class="price-item"><span class="price-name">Anti-Acne Facial</span><div class="price-dots"></div><span class="price-value">$60</span></div>
+          <div class="price-item"><span class="price-name">RF Treatment with LED Therapy</span><div class="price-dots"></div><span class="price-value">$60</span></div>
+          <div class="price-item"><span class="price-name">LED Therapy Facial</span><div class="price-dots"></div><span class="price-value">$55</span></div>
+          <div class="price-item"><span class="price-name">Microdermabrasion Facial</span><div class="price-dots"></div><span class="price-value">$60</span></div>
+          <div class="price-item"><span class="price-name">Skin Booster Ampoules</span><div class="price-dots"></div><span class="price-value">$75</span></div>
+          <div class="price-item"><span class="price-name">Galvanic Treatment</span><div class="price-dots"></div><span class="price-value">$75</span></div>
+          <div class="price-item"><span class="price-name">High Frequency LED Therapy</span><div class="price-dots"></div><span class="price-value">$85</span></div>
+          <div class="price-item"><span class="price-name">Hydrafacial (7-in-1)</span><div class="price-dots"></div><span class="price-value">$99</span></div>
+
+          <h3 class="category-title" style="margin-top: 35px;">🔥 Current Promo</h3>
+          <div class="price-item">
+            <span class="price-name">Face Collagen Facial <small style="color:#aaa; text-decoration:line-through; font-size:13px;">was $60</small></span>
+            <div class="price-dots"></div>
+            <span class="price-value promo">$45</span>
+          </div>
+        </div>
+
+        <!-- Packages -->
+        <div class="pricing-category reveal">
+          <h3 class="category-title">Mon – Thu Packages</h3>
+          <div class="packages-grid">
+            <div class="package-card">
+              <div class="package-name">Package 1</div>
+              <div class="package-price">$30</div>
+              <div class="package-includes">
+                ✓ Manicure &amp; Pedicure<br>
+                ✓ Free Scrub<br>
+                ✓ 30-min Massage
+              </div>
+              <div class="package-note">Best Seller</div>
+            </div>
+            <div class="package-card">
+              <div class="package-name">Package 2</div>
+              <div class="package-price">$35</div>
+              <div class="package-includes">
+                ✓ Manicure &amp; Pedicure<br>
+                ✓ Nail Art
+              </div>
+            </div>
+            <div class="package-card">
+              <div class="package-name">Package 3</div>
+              <div class="package-price">$35</div>
+              <div class="package-includes">
+                ✓ Manicure &amp; Fullcom<br>
+                ✓ Head &amp; Foot Massage<br>
+                ✓ 30 minutes
+              </div>
+            </div>
+            <div class="package-card">
+              <div class="package-name">Package 4</div>
+              <div class="package-price">$35</div>
+              <div class="package-includes">
+                ✓ Manicure &amp; Pedicure<br>
+                ✓ Nail Art Included
+              </div>
+            </div>
+          </div>
+          <p style="margin-top: 20px; font-size: 13px; color: var(--text-muted);">
+            * Packages available Monday to Thursday only. Subject to slot availability.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-wrapper">
+        <div class="booking-info reveal">
+          <span class="section-label">By Appointment</span>
+          <h2>Book Your <em>Slot</em></h2>
+          <div class="divider"></div>
+          <p>We work by appointment to give every client our full attention. Fill in the form and we'll confirm your slot via WhatsApp.</p>
+          <div style="margin-top: 30px; line-height: 2;">
+            <p><strong>Location:</strong> Unit D3-1, Block D, The Curve, Batu Bersurat, BSB</p>
+            <p><strong>WhatsApp:</strong> +673 740 6316</p>
+            <p><strong>Instagram:</strong> @glossyblush_studio_bn</p>
+          </div>
+        </div>
+
+        <div class="booking-form reveal">
+          <div id="bookingForm">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="form-name" class="form-input" placeholder="Your name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Service</label>
+              <select id="form-service" class="form-select">
+                <option value="" disabled selected>Choose a service</option>
+                <optgroup label="Facials">
+                  <option>Basic Facial ($25)</option>
+                  <option>Black &amp; White Facial ($30)</option>
+                  <option>D-Tan Facial ($30)</option>
+                  <option>Vitamin C Facial ($35)</option>
+                  <option>Korean Facial ($35)</option>
+                  <option>Skin Whitening Facial ($45)</option>
+                  <option>Microneedling Facial ($55)</option>
+                  <option>LED Therapy Facial ($55)</option>
+                  <option>Anti-Acne Facial ($60)</option>
+                  <option>RF Treatment with LED Therapy ($60)</option>
+                  <option>Microdermabrasion Facial ($60)</option>
+                  <option>Skin Booster Ampoules ($75)</option>
+                  <option>Galvanic Treatment ($75)</option>
+                  <option>High Frequency LED Therapy ($85)</option>
+                  <option>Hydrafacial 7-in-1 ($99)</option>
+                  <option>🔥 Face Collagen Facial — PROMO $45</option>
+                </optgroup>
+                <optgroup label="Packages (Mon–Thu)">
+                  <option>Package 1 — Mani &amp; Pedi + Scrub + Massage ($30)</option>
+                  <option>Package 2 — Mani &amp; Pedi + Nail Art ($35)</option>
+                  <option>Package 3 — Mani &amp; Fullcom + Head &amp; Foot Massage ($35)</option>
+                  <option>Package 4 — Mani &amp; Pedi + Nail Art ($35)</option>
+                </optgroup>
+                <optgroup label="Nail Services">
+                  <option>Manicure</option>
+                  <option>Pedicure</option>
+                  <option>Nail Art</option>
+                  <option>Fullcom Nails</option>
+                </optgroup>
+              </select>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+              <div class="form-group">
+                <label class="form-label">Preferred Date</label>
+                <input type="date" id="form-date" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preferred Time</label>
+                <select id="form-time" class="form-select">
+                  <option value="" disabled selected>Time</option>
+                  <option>09:00</option><option>10:00</option><option>11:00</option>
+                  <option>12:00</option><option>13:00</option><option>14:00</option>
+                  <option>15:00</option><option>16:00</option><option>17:00</option>
+                  <option>18:00</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="submitBooking()" class="btn btn-solid" style="width: 100%; justify-content: center; border: none;">
+              <span>Send Booking via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">Glossy <span>Blush</span></div>
+          <p style="color: #999; font-size: 14px; max-width: 300px;">
+            Women's Beauty Studio in Bandar Seri Begawan, Brunei. Specialising in advanced facial treatments, nail art, and curated beauty packages.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6737406316" target="_blank">WhatsApp: +673 740 6316</a></li>
+            <li><a href="https://instagram.com/glossyblush_studio_bn" target="_blank">Instagram: @glossyblush_studio_bn</a></li>
+            <li>Unit D3-1, Block D, The Curve, Batu Bersurat, BSB BE3719</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">Hours</h4>
+          <p style="color: #999; font-size: 14px; line-height: 2;">
+            Mon – Sat: By Appointment<br>
+            Book via WhatsApp<br>
+            +673 740 6316
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Glossy Blush Studio. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/6737406316" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+  <script>
+    // Min date
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('form-date').setAttribute('min', today);
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    function toggleMenu() {
+      mobileNav.classList.toggle('open');
+      hamburger.classList.toggle('open');
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Booking → WhatsApp
+    function submitBooking() {
+      const name    = document.getElementById('form-name').value.trim();
+      const service = document.getElementById('form-service').value;
+      const date    = document.getElementById('form-date').value;
+      const time    = document.getElementById('form-time').value;
+
+      if (!name || !service || !date || !time) {
+        alert('Please fill in all fields to continue.');
+        return;
+      }
+
+      const msg = `Hi Glossy Blush! My name is ${name}. I'd like to book a slot for ${service} on ${date} at ${time}. Please confirm availability. Thank you!`;
+      window.open(`https://wa.me/6737406316?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
